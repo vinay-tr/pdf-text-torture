@@ -34,6 +34,8 @@ python3 -m pdf_text_torture run -- python3 examples/naive.py {pdf}
 
 Optional: `pip install .` adds a `pdf-text-torture` command that does the same as `python3 -m pdf_text_torture`.
 
+`python3 -m pdf_text_torture list` prints the cases; add `--json` for machine-readable output (id, category, title, recovery, expected, why).
+
 Run the tests:
 
 ```sh
@@ -48,7 +50,7 @@ python3 -m unittest discover -s tests -t .
 python3 -m pdf_text_torture run -- pdftotext {pdf} {out}
 ```
 
-**Test a library.** Wrap it in a few lines that print the text. Wrappers for [pypdf](examples/pypdf_text.py) and [unpdf](examples/unpdf_text.mjs) are included:
+**Test a library.** Wrap it in a few lines that print the text. Wrappers for [pypdf](examples/pypdf_text.py), [pdfminer.six](examples/pdfminer_text.py) and [unpdf](examples/unpdf_text.mjs) are included:
 
 ```sh
 pip install pypdf
