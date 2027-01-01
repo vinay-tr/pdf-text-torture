@@ -349,4 +349,21 @@ def _actualtext() -> bytes:
     return _paint_devanagari(PREBASE, actual_text=True)
 
 
+# -- astral characters -----------------------------------------------------
+
+ASTRAL = "The set 𝒜 is not empty."
+
+
+@case("tounicode-surrogate-pair", "unicode",
+      "One glyph maps to a character outside the Basic Multilingual Plane", "spec", ASTRAL,
+      "U+1D49C is written in ToUnicode as the UTF-16BE surrogate pair D835 DC9C. Extractors that "
+      "decode two bytes at a time return two broken halves instead of the character.")
+def _surrogate_pair() -> bytes:
+    pdf = PDF()
+    font = SynthFont("Astral")
+    gids = [font.box(c, 600) if ord(c) > 0xFFFF else font.latin(c) for c in ASTRAL]
+    name = font.embed_composite(pdf)
+    return _finish(pdf, [text_at(name, 14, 72, 760, hex_codes(gids))])
+
+
 BY_ID = {c.id: c for c in CASES}

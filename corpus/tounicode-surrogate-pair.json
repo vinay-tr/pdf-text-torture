@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "tounicode-surrogate-pair",
+  "pdf": "tounicode-surrogate-pair.pdf",
+  "sha256": "a759c5f1838391f1d9fd6d341b6dfb3c007d0aec81c5cfb8c4957e0ab9defe0d",
+  "category": "unicode",
+  "title": "One glyph maps to a character outside the Basic Multilingual Plane",
+  "recovery": "spec",
+  "expected": "The set 𝒜 is not empty.",
+  "why": "U+1D49C is written in ToUnicode as the UTF-16BE surrogate pair D835 DC9C. Extractors that decode two bytes at a time return two broken halves instead of the character."
+}

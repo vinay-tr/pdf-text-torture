@@ -96,6 +96,7 @@ python3 -m pdf_text_torture run --quiet --allow devanagari-prebase-i --allow two
 | `devanagari-conjuncts` | spec | One glyph stands for three code points |
 | `devanagari-prebase-i` | heuristic | कि comes out as िक |
 | `devanagari-actualtext` | spec | The same line with `/ActualText` giving the right spelling |
+| `tounicode-surrogate-pair` | spec | A character outside the BMP comes out as two broken halves |
 
 ### What seven extractors did
 

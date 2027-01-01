@@ -66,7 +66,7 @@ class TrapsAreArmedTest(unittest.TestCase):
     """Guards against a case that quietly stops testing its failure mode."""
 
     def test_stream_order_is_right_where_tounicode_suffices(self):
-        for case_id in ("ligature-tounicode", "devanagari-conjuncts"):
+        for case_id in ("ligature-tounicode", "devanagari-conjuncts", "tounicode-surrogate-pair"):
             with self.subTest(case_id):
                 self.assertEqual(stream_order_text(case_id), BY_ID[case_id].expected)
 
@@ -98,6 +98,10 @@ class TrapsAreArmedTest(unittest.TestCase):
     def test_only_the_recoverable_case_has_a_cmap_table(self):
         self.assertIn(b"cmap", BY_ID["tounicode-missing-cmap"].build())
         self.assertNotIn(b"cmap", BY_ID["tounicode-missing-opaque"].build())
+
+    def test_surrogate_pair_case_writes_utf16_surrogates(self):
+        data = BY_ID["tounicode-surrogate-pair"].build()
+        self.assertIn(b"> <D835DC9C>", data)
 
     def test_actualtext_holds_the_logical_words(self):
         case = BY_ID["devanagari-actualtext"]
