@@ -1,6 +1,6 @@
 # pdf-text-torture
 
-Sixteen tiny PDFs that break text extractors, the exact text each one should give, and a runner that tests any extractor command against them.
+Seventeen tiny PDFs that break text extractors, the exact text each one should give, and a runner that tests any extractor command against them.
 
 For people who maintain a PDF text extractor, or who choose one for search, RAG or data entry and want to know how it fails before their documents do.
 
@@ -30,7 +30,7 @@ cd pdf-text-torture
 python3 -m pdf_text_torture run -- python3 examples/naive.py {pdf}
 ```
 
-`examples/naive.py` is a deliberately bad extractor, so that command works on any machine and reports 4/16. Replace everything after `--` with your own command.
+`examples/naive.py` is a deliberately bad extractor, so that command works on any machine and reports 4/17. Replace everything after `--` with your own command.
 
 Optional: `pip install .` adds a `pdf-text-torture` command that does the same as `python3 -m pdf_text_torture`.
 
@@ -89,6 +89,7 @@ python3 -m pdf_text_torture run --quiet --allow devanagari-prebase-i --allow two
 | `rotated-page-90` | spec | `/Rotate 90` is ignored |
 | `rotated-text-90` | heuristic | Sideways lines on an upright page |
 | `two-columns` | heuristic | Columns are read straight across |
+| `scrambled-stream-order` | heuristic | Lines are read in reverse order |
 | `spaces-from-gaps` | heuristic | Words are separated by movement, not by spaces |
 | `rtl-hebrew` | heuristic | The line comes out backwards |
 | `rtl-mixed-digits` | heuristic | 250 becomes 052, or spaces around it move |
@@ -99,7 +100,7 @@ python3 -m pdf_text_torture run --quiet --allow devanagari-prebase-i --allow two
 
 ### What seven extractors did
 
-Run on 2026-12-25 on Linux, default settings, plain text output. "compat" is a pass that needed NFKC folding. This is a record of specific versions, not a ranking: sixteen hand-picked traps say nothing about how a tool does on your documents.
+Run on 2026-12-25 on Linux, default settings, plain text output. This historical run covers the original 16 cases; later cases are not included. "compat" is a pass that needed NFKC folding. This is a record of specific versions, not a ranking: sixteen hand-picked traps say nothing about how a tool does on your documents.
 
 | Case | pdftotext 24.02.0 | pypdfium2 5.16.0 | pdfminer.six 20260107 | pdfplumber 0.11.11 | PyMuPDF 2.3 | pypdf 7.4.2 | unpdf 3.1.0 |
 |---|---|---|---|---|---|---|---|
@@ -135,7 +136,7 @@ Each PDF here isolates one mechanism, is under 8 KB, and is uncompressed, so you
 - **Whitespace differences are forgiven.** Runs of spaces and line breaks count as one space, and direction marks are ignored. Missing or extra spaces between words still fail. Lost line breaks do not.
 - **Markdown output will fail.** Ask your tool for plain text.
 - **"compat" passes by default.** Use `--strict` if `ﬃ` in place of `ffi` should fail.
-- **Silence passes `tounicode-missing-opaque`.** That is intended, and it is why 4/16 is a poor score. Check that `baseline-latin` passes first.
+- **Silence passes `tounicode-missing-opaque`.** That is intended, and it is why 4/17 is a poor score. Check that `baseline-latin` passes first.
 - **`check` is not a PDF validator.** It verifies the files this project writes. Use qpdf for others.
 - **Your command runs directly, without a shell.** Pipes need `sh -c '...'`.
 

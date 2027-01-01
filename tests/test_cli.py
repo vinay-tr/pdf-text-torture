@@ -56,6 +56,12 @@ class CliTest(unittest.TestCase):
         self.assertFalse(status["two-columns"])
         self.assertFalse(report["ok"])
 
+    def test_scrambled_stream_order_reports_word_order(self):
+        code, out, _ = call("run", "--case", "scrambled-stream-order",
+                            "--", *NAIVE)
+        self.assertEqual(code, 1, out)
+        self.assertIn("word order", out)
+
     def test_allow_tolerates_known_failures(self):
         code, out, _ = call("run", "--case", "two-columns", "--allow", "two-columns",
                             "--", *NAIVE)

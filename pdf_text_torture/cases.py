@@ -206,6 +206,25 @@ def _two_columns() -> bytes:
     return _finish(pdf, operators)
 
 
+SCRAMBLED = [
+    "First comes the heading.",
+    "Then the explanation starts.",
+    "Next the example shows the result.",
+    "Finally the conclusion follows.",
+]
+
+
+@case("scrambled-stream-order", "layout", "Lines painted bottom to top", "heuristic",
+      "\n".join(SCRAMBLED),
+      "The lines are positioned in normal reading order, but painted from bottom to top. "
+      "An extractor that follows the content stream gives them in reverse order.")
+def _scrambled_stream_order() -> bytes:
+    pdf = PDF()
+    font = pdf.helvetica()
+    return _finish(pdf, [text_at(font, 14, 72, 760 - 20 * i, literal(SCRAMBLED[i]))
+                         for i in reversed(range(len(SCRAMBLED)))])
+
+
 SPACES = "Words are separated by gaps and not by space characters"
 
 

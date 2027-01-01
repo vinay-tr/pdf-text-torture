@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "scrambled-stream-order",
+  "pdf": "scrambled-stream-order.pdf",
+  "sha256": "506bf80b941541975d0fa3a80d851959cd5ed744ec50b5bf18fefcb3133ea484",
+  "category": "layout",
+  "title": "Lines painted bottom to top",
+  "recovery": "heuristic",
+  "expected": "First comes the heading.\nThen the explanation starts.\nNext the example shows the result.\nFinally the conclusion follows.",
+  "why": "The lines are positioned in normal reading order, but painted from bottom to top. An extractor that follows the content stream gives them in reverse order."
+}
