@@ -118,6 +118,11 @@ class CliTest(unittest.TestCase):
         out = call("list")[1]
         self.assertTrue(all(case.id in out for case in CASES))
 
+    def test_list_json_is_machine_readable(self):
+        code, out, _ = call("list", "--json")
+        self.assertEqual(code, 0)
+        self.assertEqual([c["id"] for c in json.loads(out)], [c.id for c in CASES])
+
 
 class RepositoryTest(unittest.TestCase):
     def test_issue_file_splits_into_titles_and_bodies(self):

@@ -34,6 +34,8 @@ python3 -m pdf_text_torture run -- python3 examples/naive.py {pdf}
 
 Optional: `pip install .` adds a `pdf-text-torture` command that does the same as `python3 -m pdf_text_torture`.
 
+`python3 -m pdf_text_torture list` prints the cases; add `--json` for machine-readable output (id, category, title, recovery, expected, why).
+
 Run the tests:
 
 ```sh
