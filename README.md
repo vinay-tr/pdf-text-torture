@@ -37,7 +37,7 @@ Optional: `pip install .` adds a `pdf-text-torture` command that does the same a
 Run the tests:
 
 ```sh
-python3 -m unittest discover -s tests -t .
+python -m unittest discover -s tests -t .
 ```
 
 ## Examples
