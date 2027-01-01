@@ -21,7 +21,8 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)
 
-    commands.add_parser("list", help="list the cases")
+    listing = commands.add_parser("list", help="list the cases")
+    listing.add_argument("--json", action="store_true", help="print the cases as JSON")
 
     make = commands.add_parser("generate", help="write the PDFs and their JSON ground truth")
     make.add_argument("directory", type=Path)
@@ -51,7 +52,11 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _list() -> int:
+def _list(as_json: bool = False) -> int:
+    if as_json:
+        fields = ("id", "category", "title", "recovery", "expected", "why")
+        print(json.dumps([{f: getattr(c, f) for f in fields} for c in CASES], ensure_ascii=False, indent=2))
+        return 0
     for case in CASES:
         print(f"{case.id:<28} {case.recovery:<11} {case.title}")
     return 0
@@ -141,7 +146,7 @@ def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
         if args.command == "list":
-            return _list()
+            return _list(args.json)
         if args.command == "generate":
             written = generate(args.directory)
             print(f"wrote {len(written)} PDFs and {len(written)} JSON files to {args.directory}")
